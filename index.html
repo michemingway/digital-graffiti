@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Graffiti Art</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Caricamento del modello AI...</p>
+    </div>
+
+    <div class="main-container">
+        <div class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="guideCanvas"></canvas> <!-- NUOVO: Canvas per la vista della camera -->
+            <div id="hand-cursor"></div>
+        </div>
+
+        <div class="controls-panel">
+            <h1 class="title">Digital Graffiti</h1>
+            <div class="tools">
+                <div class="color-palette" id="colorPalette">
+                    <!-- I colori verranno generati da JavaScript -->
+                </div>
+                <div class="brush-controls">
+                    <label for="brushSize">Spessore:</label>
+                    <input type="range" id="brushSize" min="2" max="50" value="10">
+                </div>
+
+                <!-- NUOVO: Selettore Sfondo -->
+                <div class="background-controls">
+                    <label>Sfondo:</label>
+                    <div class="button-group">
+                        <button id="bgWhiteButton" class="button bg-button active">Bianco</button>
+                        <button id="bgBlackButton" class="button bg-button">Nero</button>
+                    </div>
+                </div>
+
+                <button id="clearButton" class="button">Pulisci Foglio</button>
+            </div>
+             
+             <!-- MODIFICATO: Struttura documentazione per essere collassabile -->
+             <div class="documentation">
+                <div class="doc-section">
+                    <h2 class="collapsible-header">What is Digital Graffiti?</h2>
+                    <div class="collapsible-content">
+                        <p>
+                            This is an interactive web application that transforms your hand movements into digital art. Using your webcam and advanced machine learning for hand tracking (Google's MediaPipe), you can draw on a virtual canvas simply by moving your hand in front of the camera.
+                        </p>
+                    </div>
+                </div>
+                <div class="doc-section">
+                    <h2 class="collapsible-header">How to Use It</h2>
+                    <div class="collapsible-content">
+                        <ul>
+                            <li><strong>Allow Webcam Access:</strong> The application will ask for permission to use your webcam.</li>
+                            <li><strong>Move Cursor:</strong> Keep your hand open with fingers spread apart to move the cursor around the screen. You'll see a "comet trail" effect following your hand.</li>
+                            <li><strong>Draw:</strong> To draw on the canvas, bring your thumb and index finger close together, as if you were pinching something.</li>
+                            <li><strong>Change Color:</strong> Move the cursor over a color in the palette and perform the pinch gesture to select it. You can also click with your mouse.</li>
+                            <li><strong>Change Brush Size:</strong> Use the slider to adjust the thickness of your brush strokes.</li>
+                            <li><strong>Clear Canvas:</strong> Select the "Pulisci Foglio" button with a pinch gesture or a mouse click to start over.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="credits">Created with ❤️ using JavaScript and MediaPipe.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
